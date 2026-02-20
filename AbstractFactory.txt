@@ -1,0 +1,66 @@
+﻿Abstract Factory
+(Fábrica Abstrata)
+Introdução
+O Abstract Factory é um padrão de projeto criacional que
+permite produzir famílias de objetos relacionados sem que o
+código cliente precise conhecer suas classes concretas.
+Esse padrão é especialmente útil em sistemas que precisam ser
+configuráveis quanto aos tipos de objetos usados, por exemplo,
+para oferecer variantes de produtos (como temas, estilos ou
+implementações específicas de plataforma), mantendo o cliente
+desacoplado da lógica de criação.
+Problema
+Imagine um simulador de loja de móveis que pode trabalhar com
+diferentes estilos (Modern, Victorian, ArtDeco), incluindo Chair,
+Sofa e CoffeeTable.
+Se o cliente precisar criar esses objetos chamando diretamente
+seus construtores, haverá forte acoplamento e dificuldade para
+trocar ou estender famílias inteiras de produtos sem alterar o
+código do cliente.
+Solução
+O Abstract Factory formaliza uma interface abstrata de fábrica
+40
+PAdrões CrIACIonAIs
+que declara métodos para criar cada tipo de produto dentro de
+uma família.
+As classes concretas que implementam essa interface são
+responsáveis por fornecer as variantes específicas dos produtos:
+1. Abstract Factory: Interface com métodos de criação para cada
+tipo de produto.
+2. Concrete Factories: Implementam a interface da fábrica para
+criar produtos de uma família específica.
+3. Abstract Products: Interfaces ou classes abstratas que
+representam cada tipo de produto.
+4. Concrete Products: Implementações específicas dos produtos
+relacionados à família.
+O cliente recebe a fábrica concreta no início (por configuração ou
+ambiente) e usa apenas as interfaces abstratas para trabalhar com
+produtos, sem conhecimento de detalhes de implementação.
+Estrutura do padrão
+De modo geral, o Abstract Factory envolve:
+▪ AbstractFactory — define os métodos para criar todos os
+produtos da família.
+▪ ConcreteFactoryX — implementa a interface AbstractFactory e
+cria produtos de uma variante.
+▪ AbstractProductA / AbstractProductB / ... — interfaces de
+diferentes tipos de produtos que fazem parte da família.
+▪ ProductAX / ProductBX / ... — implementações concretas de
+cada produto, correspondentes à família `X`.
+▪ Client — código que utiliza a fábrica abstrata e os produtos
+apenas através de interfaces
+
+Quando Usar
+Use o padrão Abstract Factory quando:
+▪ Você precisa criar familias de produtos relacionados e quer
+garantir que sejam compatíveis entre si.
+▪ Deseja desacoplar o código cliente das classes concretas dos
+produtos.
+▪ É necessário facilitar a extensão futura, adicionando novas
+famílias de produtos sem modificar o código cliente.
+Benefícios
+▪ Isolamento da criação de objetos – produtos podem ser
+trocados sem impactar o cliente.
+▪ Consistência de famílias de produtos – garante que produtos
+de uma mesma família sejam usados juntos.
+▪ Adere aos princípios SOLID – reduz acoplamento e melhora
+extensibilidade

@@ -1,0 +1,43 @@
+﻿Introdução
+O Factory Method é um padrão de projeto criacional que define
+uma interface para criar objetos, permitindo que subclasses
+decidam qual classe concreta será instanciada.
+Em vez de o código cliente depender diretamente de classes
+concretas, ele delega a criação para um método especializado,
+promovendo baixo acoplamento e maior extensibilidade.
+Este padrão é especialmente útil quando uma classe não pode
+antecipar o tipo de objeto que precisa criar ou quando deseja
+permitir que a decisão de criação seja feita em tempo de
+execução.
+
+Estrutura do Padrão
+O padrão é composto por quatro elementos principais:
+▪ Product: interface ou classe abstrata que define o tipo do objeto a ser criado
+▪ ConcreteProduct: implementações concretas do produto
+▪ Creator: classe abstrata que declara o Factory Method
+▪ ConcreteCreator: subclasses que implementam o Factory
+Method para criar produtos específicos
+
+Quando Usar
+Use o Factory Method quando:
+▪ Uma classe não sabe antecipadamente quais objetos deve criar.
+▪ Deseja-se desacoplar o código cliente das classes concretas.
+▪ A lógica de criação deve variar conforme o contexto.
+▪ Há necessidade de seguir o OCP e facilitar extensões.
+Benefícios
+▪ Baixo acoplamento: o cliente depende apenas de abstrações.
+▪ Extensibilidade: novos produtos podem ser adicionados sem
+alterar código existente.
+▪ Centralização da criação: a lógica de instância fica organizada.
+▪ Testabilidade: facilita a substituição por mocks ou stubs.
+Desvantagens
+▪ Aumento de complexidade: mais classes e abstrações.
+▪ Código mais verboso: especialmente para cenários simples.
+▪ Overengineering: pode ser exagero se não houver variação real
+na criação.
+Relação com outros Padrões
+▪ Abstract Factory: cria famílias de objetos relacionados.
+▪ Template Method: frequentemente usado junto, pois o Factory
+Method pode ser um passo do algoritmo.
+▪ Strategy: ambos promovem flexibilidade, mas com focos
+diferentes

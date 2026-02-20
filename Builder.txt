@@ -1,0 +1,51 @@
+﻿Introdução
+Em projetos de software reais, é comum lidarmos com objetos
+complexos, compostos por diversos atributos e etapas de
+construção.
+À medida que esses objetos evoluem, seus construtores
+tendem a crescer, ficando difíceis de manter, entender e utilizar
+corretamente. É nesse cenário que o Builder Pattern se destaca.
+O Builder é um padrão de projeto criacional que separa a
+construção de um objeto complexo de sua representação,
+permitindo que o mesmo processo de construção crie diferentes
+representações do objeto.
+O problema
+Considere a criação de um objeto que representa um relatório,
+um pedido, uma configuração de sistema ou até mesmo uma UI
+complexa.
+Normalmente, surgem problemas como:
+▪ Construtores com muitos parâmetros.
+▪ Parâmetros opcionais difíceis de gerenciar.
+▪ Ordem de parâmetros confusa.
+▪ Dificuldade para criar variações do mesmo objeto.
+
+
+Um construtor longo rapidamente se torna ilegível e propenso a
+erros:
+var report = new Report(
+“Relatório Mensal”,
+true,
+true,
+false,
+true,
+“PDF”,
+“Português”
+);
+
+Além de pouco legível, esse código não deixa claro o significado
+de cada argumento, tornando a manutenção difícil.
+A solução
+O padrão Builder propõe:
+▪ Extrair a lógica de construção para um objeto separado (o
+Builder).
+▪ Construir o objeto passo a passo.
+▪ Permitir diferentes representações usando o mesmo processo
+de construção.
+Em vez de criar o objeto diretamente, o cliente utiliza um builder
+que expõe métodos claros e expressivos.
+Estrutura do padrão
+Os principais participantes do Builder são:
+▪ Builder: define a interface para criação das partes do objeto.
+▪ ConcreteBuilder: implementa a interface e mantém a representação do objeto.
+▪ Product: o objeto complexo sendo construído.
+▪ Director (opcional): define a ordem de construção.
